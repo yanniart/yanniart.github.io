@@ -1,6 +1,6 @@
 /* =========================================
    #work 섹션 전용 (Work & Experience · 작품 카드)
-   - 탭 2개(웹·모바일 앱 / 앱스크립트) + 좌우로 넘기는 카드 한 줄
+   - 탭 2개(웹·모바일 앱 / 앱스크립트) + 좌우로 넘기는 카드 (휴대폰 한 줄, PC·태블릿 두 줄)
    - 탭·◀▶ 버튼 동작은 js/main.js
    ========================================= */
 
@@ -154,12 +154,41 @@
   :where(#work) .work-title     { --x: 411.3; --y: 45.1;  --w: 543.4; --fs: 53.33; }
   :where(#work) .deco-underline { --x: 753.4; --y: 94;    --w: 273.2; margin: 0; } /* 원래 크기, 'ENCE' 밑 가운데, 글자와 안 겹치게 */
 
-  :where(#work) .work-bar    { --x: 76.8; --y: 168; --w: 1212.4; --fs: 20; }
-  :where(#work) .work-panels { --x: 76.8; --y: 228; --w: 1212.4; --fs: 20; }
+  :where(#work) .work-bar    { --x: 76.8; --y: 136; --w: 1212.4; --fs: 20; }
+  :where(#work) .work-panels { --x: 76.8; --y: 190; --w: 1212.4; --fs: 20; }
 
-  /* 카드 너비 360 (슬라이드 기준) → 한 화면에 3장 + 4번째가 살짝 보임 */
-  :where(#work) .work-track { --gap: calc(24 * 100cqw / 1366); padding-bottom: calc(18 * 100cqw / 1366); }
-  :where(#work) .work-card  { flex-basis: calc(360 * 100cqw / 1366); }
-  /* 버튼 높이 = 사진 가운데 (사진 높이 360×10/16 = 225의 절반 + 위 여백 4px) */
-  :where(#work) .work-arrows button { top: calc(112.5 * 100cqw / 1366 + 4px); }
+  /* 카드 두 줄 + 옆 스크롤: 위→아래→다음 열 순서 (HTML 순서 그대로)
+     카드 너비 300 (슬라이드 기준) → 한 화면에 약 3.8열 */
+  :where(#work) .work-track {
+    --gap: calc(20 * 100cqw / 1366);
+    display: grid;
+    grid-auto-flow: column;
+    grid-template-rows: repeat(2, auto);
+    grid-auto-columns: calc(300 * 100cqw / 1366);
+    padding-bottom: calc(14 * 100cqw / 1366);
+  }
+  /* 두 줄에 맞게 줄이기: 설명 1줄(약 20자, 넘치면 …) */
+  :where(#work) .work-card { position: relative; }   /* 태그를 사진 위에 겹치는 기준 (사진이 카드 맨 위) */
+  :where(#work) .work-card h3 { margin-top: .5em; font-size: 1.05em; }
+  :where(#work) .work-card p {
+    margin-top: .25em;
+    font-size: .85em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  /* 기술 태그: 사진 왼쪽 위에 겹쳐서 한 줄 (넘치면 오른쪽 끝을 자름) */
+  :where(#work) .work-tags {
+    position: absolute;
+    top: .5em;
+    left: .5em;
+    right: .5em;
+    margin: 0;
+    flex-wrap: nowrap;
+    overflow: hidden;
+    font-size: .55em;           /* 1366 기준 11px */
+  }
+  :where(#work) .work-tags li { flex: none; background: var(--bg); font-weight: 700; }
+  /* 버튼 높이 = 카드 두 줄의 가운데 (아래 스크롤 막대 여백 14 - 위 여백 4px 의 절반만큼 올림) */
+  :where(#work) .work-arrows button { top: calc(50% - (14 * 100cqw / 1366 - 4px) / 2); }
 }
