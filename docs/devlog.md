@@ -1,7 +1,7 @@
 # 개발 기록
 
-## ▶ 다음 세션 시작점 (2026-11-25 기준)
-현재 상태: 브랜치 `feat/work-copywriting`에 AiCopyWriting 카드 추가(미커밋·미배포). 그 외는 main 반영 완료.
+## ▶ 다음 세션 시작점 (2026-11-30 기준)
+현재 상태: 운영 = main(GitHub Pages) / 작업 중 = `feat/work-haebom` (Work에 해봄 카드 추가)
 로컬 실행: `python -m http.server 5500` → `http://localhost:5500/` (Claude 미리보기: `C:\vibe\.claude\launch.json`의 `yanniart-site`)
 
 남은 일 (우선순위 순)
@@ -11,7 +11,16 @@
 4. [ ] 빈 화면 캡처 다시 찍기: 비밀 일기장·스마트가계부·하루 칼로리 → PNG를 `images/`에 넣으면 같은 방식으로 WebP 교체
 5. [ ] 시니톡 완성되면 임시 SVG(`images/work/sinitalk.svg`)를 실제 화면으로 교체
 6. [ ] VISUAL Netlify 사이트 이름 바꾸면 `index.html` 링크 수정
+7. [ ] Work PC·태블릿 카드 두 줄 + 옆 스크롤로 변경 검토 (폭 360→260, 4열×2줄, 설명 1줄·태그 숨김 추천, 휴대폰은 한 줄 유지) — 결정 대기
 - 작업 방식: 새 작업은 브랜치에서, main 반영·푸시는 요청 시에만
+
+## 2026-11-30 · Work에 해봄 카드 추가 (브랜치 `feat/work-haebom`)
+- 웹·모바일 앱 탭, 시니어놀이터와 ClassBoardKit 사이에 추가 (시니어 서비스끼리 모음). 탭 숫자 8 → 9
+- 링크 `https://haebom-sage.vercel.app/`, 설명·태그는 `C:\vibe\senior-haebom` README·PRD·TRD 기준
+- 이미지 `images/work/haebom.webp`: 사용자가 찍은 PC 화면(1920×1080, 도장 1개 상태)에서 가운데 960×600(16:10) 잘라 1280×800으로 확대 → PIL WebP(q82, 26KB). 원본 PNG는 저장소에 넣지 않음
+- 태그: Vanilla JS · 시나리오 엔진 · localStorage (Vercel까지 4개면 375px에서 두 줄로 넘쳐 제외)
+- 확인: 로컬 1366×768·375px 헤드리스 Chrome — 카드 순서·이미지(1280px)·탭 숫자 9 정상, 태그 한 줄(전 카드 높이 동일), 가로 넘침 없음
+- 남은 것: 실제 브라우저 손 확인(◀▶·스와이프)은 위 남은 일 1번에 포함 / 레이아웃 두 줄 변경은 남은 일 7번
 
 ## 2026-11-25 · Work에 AiCopyWriting 카드 추가 (브랜치 `feat/work-copywriting`)
 - 웹·모바일 앱 탭, BookReRa와 VISUAL 사이에 추가. 탭 숫자 7 → 8
