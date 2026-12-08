@@ -1,7 +1,8 @@
 # 개발 기록
 
 ## ▶ 다음 세션 시작점 (2026-12-08 기준)
-현재 상태: 운영 = main(GitHub Pages, Work PC·태블릿 카드 두 줄 + 한 줄 설명 + 사진 위 태그, 웹 카드 11장 Gnothi·GrantBell 포함, 시니톡 실제 화면 이미지)
+현재 상태: 운영 = main(GitHub Pages, Work PC·태블릿 카드 두 줄 + 한 줄 설명 + 사진 위 태그, 웹 카드 11장 Gnothi·GrantBell 포함, 시니톡 실제 화면 이미지 + 링크, GrantBell AI 요약 태그)
+배포 끝 (2026-12-08, feat/sinitalk-link 병합) — 다음 할 일 없음, 새 작업은 사용자 요청으로
 로컬 실행: `python -m http.server 5500` → `http://localhost:5500/` (Claude 미리보기: `C:\vibe\.claude\launch.json`의 `yanniart-site`)
 
 남은 일 (우선순위 순)
@@ -9,6 +10,12 @@
 - 작업 계획 없음으로 정리(2026-12-02): 빈 화면 캡처 재촬영(비밀 일기장·스마트가계부·하루 칼로리), VISUAL Netlify 링크 수정, 375px 태그 4개 카드 두 줄 넘침
 - 작업 방식: 새 작업은 브랜치에서, main 반영·푸시는 요청 시에만
 - 카드 추가 규칙: 설명은 약 20자 한 줄(PC 카드 폭 300에서 넘치면 …로 잘림), 태그는 3~4개
+
+## 2026-12-08 · 시니톡 카드에 링크 추가 (브랜치 `feat/sinitalk-link`)
+- `index.html` 시니톡 카드: "개발중" 배지를 링크 `https://senitalk.duckdns.org/`로 교체 (배지와 링크가 같은 자리에 겹쳐서 배지 제거)
+- 확인: 로컬 미리보기(5500) — 첫 카드 시니톡에 링크 있음, 배지 없음, 링크 위치 absolute(다른 카드와 같음)
+- 추가: GrantBell 태그에 "AI 요약" 추가 (Next.js · 공고 자동 수집 · AI 요약 · Vercel, 처음 "AI 정리"에서 이름 변경). 확인: 태블릿 폭·375px 모두 태그 한 줄, 카드 안에 들어감, 가로 넘침 없음
+- 배포: 2026-12-08 main 병합(feat/sinitalk-link)
 
 ## 2026-12-08 · Work에 GrantBell 카드 추가 + VISUAL·ClassBoardKit 순서 변경 (브랜치 `feat/work-grantbell`)
 - 웹·모바일 앱 탭에 GrantBell 추가 (탭 숫자 10 → 11). 링크 `https://grant-bell.vercel.app/`, 설명 "중장년 창업 지원사업 소식 모음", 태그 Next.js · 공고 자동 수집 · Vercel (사이트 화면 기준 추정)
