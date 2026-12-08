@@ -2,7 +2,7 @@
 
 ## ▶ 다음 세션 시작점 (2026-12-08 기준)
 현재 상태: 운영 = main(GitHub Pages, Work PC·태블릿 카드 두 줄 + 한 줄 설명 + 사진 위 태그, 웹 카드 11장 Gnothi·GrantBell 포함, 시니톡 실제 화면 이미지)
-마무리 끝, 배포 전: 브랜치 `feat/sinitalk-link` (시니톡 카드 링크 추가 + GrantBell AI 정리 태그) → 다음은 /배포
+마무리 끝, 배포 전: 브랜치 `feat/sinitalk-link` (시니톡 카드 링크 추가 + GrantBell AI 요약 태그) → 다음은 /배포
 로컬 실행: `python -m http.server 5500` → `http://localhost:5500/` (Claude 미리보기: `C:\vibe\.claude\launch.json`의 `yanniart-site`)
 
 남은 일 (우선순위 순)
@@ -14,7 +14,7 @@
 ## 2026-12-08 · 시니톡 카드에 링크 추가 (브랜치 `feat/sinitalk-link`)
 - `index.html` 시니톡 카드: "개발중" 배지를 링크 `https://senitalk.duckdns.org/`로 교체 (배지와 링크가 같은 자리에 겹쳐서 배지 제거)
 - 확인: 로컬 미리보기(5500) — 첫 카드 시니톡에 링크 있음, 배지 없음, 링크 위치 absolute(다른 카드와 같음)
-- 추가: GrantBell 태그에 "AI 정리" 추가 (Next.js · 공고 자동 수집 · AI 정리 · Vercel). 확인: 태블릿 폭·375px 모두 태그 한 줄, 카드 안에 들어감, 가로 넘침 없음
+- 추가: GrantBell 태그에 "AI 요약" 추가 (Next.js · 공고 자동 수집 · AI 요약 · Vercel, 처음 "AI 정리"에서 이름 변경). 확인: 태블릿 폭·375px 모두 태그 한 줄, 카드 안에 들어감, 가로 넘침 없음
 
 ## 2026-12-08 · Work에 GrantBell 카드 추가 + VISUAL·ClassBoardKit 순서 변경 (브랜치 `feat/work-grantbell`)
 - 웹·모바일 앱 탭에 GrantBell 추가 (탭 숫자 10 → 11). 링크 `https://grant-bell.vercel.app/`, 설명 "중장년 창업 지원사업 소식 모음", 태그 Next.js · 공고 자동 수집 · Vercel (사이트 화면 기준 추정)
